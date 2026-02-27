@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Check App</title>
+    <style>
+        /* --- CSS STYLING --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Dynamic Gradient Background */
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            transition: background 0.5s ease;
+            overflow: hidden;
+        }
+
+        /* Background Shapes for aesthetics */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 { width: 300px; height: 300px; background: #ff9a9e; top: -50px; left: -50px; }
+        .shape-2 { width: 400px; height: 400px; background: #a18cd1; bottom: -100px; right: -100px; animation-delay: 2s; }
+
+        .container {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            transform: translateY(0);
+            transition: transform 0.3s;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            background: #333;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #000;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #result-area {
+            margin-top: 2rem;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #vibe-emoji {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #vibe-text {
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Shapes -->
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <div class="container">
+        <h1>Vibe Check 🔮</h1>
+        
+        <div class="input-group">
+            <input type="text" id="nameInput" placeholder="Enter name (optional)" autocomplete="off">
+        </div>
+
+        <button onclick="checkVibe()">Check The Vibe</button>
+
+        <div id="result-area">
+            <!-- Result appears here -->
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // The database of possible vibes
+        const vibes = [
+            { text: "Slaying! 🔥", desc: "Absolute Unit energy.", color: "#ff4b1f" },
+            { text: "Chill Vibes 🧘", desc: "Zen master mode.", color: "#11998e" },
+            { text: "Mid 😐", desc: "Nothing special.", color: "#ffe259" },
+            { text: "Doom 💀", desc: "It is over.", color: "#333333" },
+            { text: "Main Character 🌟", desc: "The plot thickens.", color: "#8e2de2" },
+            { text: "Simping 😳", desc: "Too soft.", color: "#ff0080" },
+            { text: "Vibing 🎵", desc: "Headphones in, world out.", color: "#00b09b" },
+            { text: "Chaos 🌀", desc: "Pure entropy.", color: "#fc4a1a" }
+        ];
+
+        function checkVibe() {
+            // 1. Get Input
+            const name = document.getElementById('nameInput').value;
+            const displayName = name ? name : "You";
+            
+            // 2. Select Random Vibe
+            const randomIndex = Math.floor(Math.random() * vibes.length);
+            const selectedVibe = vibes[randomIndex];
+
+            // 3. Update UI
+            const resultArea = document.getElementById('result-area');
+            
+            // We add a fade-out effect (optional) then swap content
+            resultArea.style.opacity = 0;
+
+            setTimeout(() => {
+                // Change Background based on vibe
+                document.body.style.background = `linear-gradient(45deg, ${selectedVibe.color}, #fad0c4)`;
+                
+                // Inject HTML
+                resultArea.innerHTML = `
+                    <span id="vibe-emoji">${getEmoji(selectedVibe.text)}</span>
+                    <div id="vibe-text">${displayName} are: ${selectedVibe.text}</div>
+                    <div style="font-size: 0.9rem; color: #555; margin-top:5px">${selectedVibe.desc}</div>
+                `;
+                
+                resultArea.style.opacity = 1;
+                resultArea.style.transition = "opacity 0.5s ease";
+            }, 200);
+        }
+
+        // Helper to map text to emojis if not hardcoded in array
+        function getEmoji(text) {
+            // Simple mapping, though I included emojis in the array above
+            return text.split(' ')[0]; // Just grabs the first word's emoji
+        }
+        
+        // Allow "Enter" key to trigger
+        document.getElementById("nameInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkVibe();
+            }
+        });
+
+    </script>
+</body>
+</html>
